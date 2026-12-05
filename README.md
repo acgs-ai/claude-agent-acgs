@@ -165,9 +165,9 @@ Read: no decision. Claude Code's normal permission flow applies.
    ```
 
    Each input leaf is one `path: value` line (nested values use `a.b[0].c` paths), so both field names and values
-   are visible to rules. Whitespace inside values is collapsed. A tool name, field name or value that contains
-   one hidden control character is also rendered with it removed and with it as a space. With more than one
-   hidden control character in a name or value, the call is denied. Identifiers in `snake_case`,
+   are visible to rules. Whitespace inside values is collapsed. If a tool name, field name or value contains
+   a hidden control character (category Cc, except tab, newline and carriage return), the call is denied.
+   Identifiers in `snake_case`,
    `kebab-case` or `camelCase` (the tool name, field names and single-token string values) are repeated as plain
    words on the `normalized:` line, so the keyword `mcp deploy run job` matches that MCP tool. Pass
    `tool_call_formatter=` to use a different representation.
